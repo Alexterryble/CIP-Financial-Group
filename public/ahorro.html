@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>CIP Financial Group - Plan 40 | Inversión de Plan 5 años</title>
-  <meta name="description" content="Invierte con el Plan 40 de CIP Financial Group. Rendimientos de hasta 148% en 60 meses. Simula tu inversión y descubre tus ganancias.">
+  <meta name="description" content="Invierte con el Plan 40 de CIP Financial Group. Rendimientos de hasta 128.78% en 60 meses. Simula tu inversión y descubre tus ganancias.">
   <meta name="keywords" content="plan 40, inversión, rendimientos, CIP Financial Group, ahorro, plazo fijo, tasas preferenciales">
   <meta name="author" content="CIP Financial Group">
   <link rel="canonical" href="https://cipmexico.com.mx/plan40.html">
@@ -16,7 +16,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="CIP Financial Group - Plan 40">
-  <meta property="og:description" content="Inversión segura con rendimientos garantizados. Tasas de hasta 148% en 60 meses.">
+  <meta property="og:description" content="Inversión segura con rendimientos garantizados. Tasas de hasta 128.78% en 60 meses.">
   <meta property="og:image" content="https://cipmexico.com.mx/images/logo.png">
   <meta property="og:url" content="https://cipmexico.com.mx/plan40.html">
   <meta property="og:type" content="website">
@@ -1998,7 +1998,7 @@
                     </div>
                     <div class="plan-body">
                         <div class="plan-rate">
-                            <div class="rate-number">44%</div>
+                            <div class="rate-number">39.24%</div>
                             <div class="rate-label">Rendimiento total al plazo</div>
                         </div>
                         <ul class="plan-details-list">
@@ -2022,7 +2022,7 @@
                     </div>
                     <div class="plan-body">
                         <div class="plan-rate">
-                            <div class="rate-number">72%</div>
+                            <div class="rate-number">64.30%</div>
                             <div class="rate-label">Rendimiento total al plazo</div>
                         </div>
                         <ul class="plan-details-list">
@@ -2046,7 +2046,7 @@
                     </div>
                     <div class="plan-body">
                         <div class="plan-rate">
-                            <div class="rate-number">107%</div>
+                            <div class="rate-number">93.88%</div>
                             <div class="rate-label">Rendimiento total al plazo</div>
                         </div>
                         <ul class="plan-details-list">
@@ -2073,7 +2073,7 @@
                     </div>
                     <div class="plan-body">
                         <div class="plan-rate">
-                            <div class="rate-number">148%</div>
+                            <div class="rate-number">128.78%</div>
                             <div class="rate-label">Rendimiento total al plazo</div>
                         </div>
                         <ul class="plan-details-list">
@@ -2146,7 +2146,7 @@
                 <div class="detail-card">
                     <div class="plan-title-modern">
                         Plan 2 años
-                        <span class="badge badge-success">44%</span>
+                        <span class="badge badge-success">39.24%</span>
                     </div>
                     <div class="detail-item">
                         <i class="fas fa-calendar-alt"></i>
@@ -2169,7 +2169,7 @@
                 </div><div class="detail-card">
                     <div class="plan-title-modern">
                         Plan 3 años
-                        <span class="badge">72%</span>
+                        <span class="badge">64.30%</span>
                     </div>
                     <div class="detail-item">
                         <i class="fas fa-calendar-alt"></i>
@@ -2192,7 +2192,7 @@
                 </div><div class="detail-card">
                     <div class="plan-title-modern">
                         Plan 4 años
-                        <span class="badge">107%</span>
+                        <span class="badge">93.88%</span>
                     </div>
                     <div class="detail-item">
                         <i class="fas fa-calendar-alt"></i>
@@ -2218,7 +2218,7 @@
                 <div class="detail-card">
                     <div class="plan-title-modern">
                         Plan 5 años
-                        <span class="badge badge-warning">148%</span>
+                        <span class="badge badge-warning">128.78%</span>
                     </div>
                     <div class="detail-item">
                         <i class="fas fa-calendar-alt"></i>
@@ -2645,10 +2645,12 @@
             }
         });
 
-        const tasa36MesesTotal = 0.72;
-        const tasa48MesesTotal = 1.07;
-        const tasa24MesesTotal = 0.44;
-        const tasa60MesesTotal = 1.48;
+        const tasaAnualCip = 0.18;
+        // Cada plan aplica el 39.24% compuesto durante todos sus años completos.
+        function tasaPlanCip(meses) {
+            return Math.pow(1 + tasaAnualCip, Math.max(0, meses / 12)) - 1;
+        }
+        const planesCip = [24, 36, 48, 60].map(meses => [meses, tasaPlanCip(meses)]);
 
         function validarMonto(input) {
             const errorElement = document.getElementById('error-monto');
@@ -2671,7 +2673,7 @@
         function calcularInversion() {
             const monto = Number(document.getElementById('monto').value);
             const valido = Number.isFinite(monto) && monto >= 10000 && monto <= 1000000;
-            const planes = [[24,0.44],[36,0.72],[48,1.07],[60,1.48]];
+            const planes = planesCip;
             const hoy = new Date();
             planes.forEach(([meses,tasa]) => {
                 const ganancia = valido ? monto * tasa : 0;
@@ -2685,13 +2687,9 @@
             });
             const labels = [], data = [];
             if (valido) {
-                const puntos = [[0,0], ...planes];
-                for(let mes=0; mes<=60; mes++) {
-                    const i = puntos.findIndex(p=>p[0]>=mes);
-                    const a = puntos[Math.max(0,i-1)], b = puntos[i];
-                    const tasa = i===0 ? 0 : a[1]+(b[1]-a[1])*(mes-a[0])/(b[0]-a[0]);
-                    labels.push(mes===0 ? 'Inicio' : `Mes ${mes}`);
-                    data.push(monto*(1+tasa));
+                for (let mes = 0; mes <= 60; mes++) {
+                    labels.push(mes === 0 ? 'Inicio' : `Mes ${mes}`);
+                    data.push(monto * (1 + tasaPlanCip(mes)));
                 }
             }
             growthChart.data.labels = labels;
@@ -2997,8 +2995,8 @@
                     }
                 }
 
-                const planes = [[24,44],[36,72],[48,107],[60,148]].map(([m,t])=>({
-                    nombre: `Plan ${m/12} años`, tasa: `${t}%`, plazo: `${m} meses`,
+                const planes = planesCip.map(([m,t])=>({
+                    nombre: `Plan ${m/12} años`, tasa: `${(t * 100).toFixed(2)}%`, plazo: `${m} meses`,
                     ganancia: texto(`ganancia-detalle-${m}`), total: texto(`total-detalle-${m}`), retorno: texto(`fecha-retorno-${m}`)
                 }));
 
