@@ -7,3 +7,5 @@
 
 /* solicitud-codigo-asesor-obligatorio-v1 */
 .ce-codigo-asesor{padding:18px;border:1px solid #b9dce0;background:#f1f8f9;border-radius:12px}.ce-codigo-asesor input{max-width:340px;text-transform:uppercase;font-weight:700;letter-spacing:.08em}.ce-codigo-asesor small{font-size:12px;line-height:1.7;color:#507285;font-weight:400}
+
+.ce-ubicacion{background:#f2f9fb;border:1px solid #b7dce3!important;border-radius:16px;padding:24px!important}.ce-ubicacion p{font-size:14px;line-height:1.6}.ce-ubicacion .ce-check{margin:16px 0}.ce-ubicacion button{margin-top:10px}

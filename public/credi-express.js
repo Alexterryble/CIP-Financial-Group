@@ -22,7 +22,9 @@
   enviando=true;$('ce-enviar').disabled=true;$('ce-revisar')?.setAttribute('disabled','');$('ce-status').textContent='Enviando tu solicitud y documentos. Mantén esta página abierta…';
   try {
    const t=await preparar();const espera=2200-(Date.now()-t.inicio);if(espera>0)await new Promise(resolve=>setTimeout(resolve,espera));
-   const datos={};for(const [k,v] of fd.entries())if(typeof v==='string'&&k!=='sitio_web')datos[k]=v.trim();datos.con_aval=true;datos.consentimiento=form.elements.consentimiento.checked;datos.monto=(p.capital/100).toFixed(2);
+   if(!window.CE_UBICACION)throw Error('No se pudo cargar la ubicación. Actualiza la página antes de enviar.');
+   const ubicacion=await CE_UBICACION.obtener();
+   const datos={};for(const [k,v] of fd.entries())if(typeof v==='string'&&k!=='sitio_web')datos[k]=v.trim();datos.ubicacion=ubicacion;datos.con_aval=true;datos.consentimiento=form.elements.consentimiento.checked;datos.monto=(p.capital/100).toFixed(2);
    const body=new FormData();body.set('datos',JSON.stringify(datos));body.set('token',t.token);body.set('operacion_id',t.operacion_id);body.set('sitio_web',String(fd.get('sitio_web')||''));for(const [k,v] of fd.entries())if(v instanceof File&&v.size)body.append(k,v,v.name);
    const r=await fetch(endpoint,{method:'POST',body,credentials:'omit'});const d=await r.json().catch(()=>{throw Error('La respuesta no pudo leerse. Intenta nuevamente sin cerrar la página.');});if(!r.ok||!d.ok){if(String(d.message).includes('venció'))ticket=null;throw Error(d.message||'No se pudo enviar. Intenta nuevamente.');}
    window.CE_VISTA?.limpiar();$('ce-folio').textContent=d.folio;$('ce-confirmacion-datos').textContent=datos.nombre_completo+' · Código de asesor: '+datos.codigo_asesor+' · Monto solicitado: '+moneda(p.capital)+' · Total calculado: '+moneda(p.total)+' · 16 semanas.';$('ce-form-shell').hidden=true;$('ce-confirmacion').hidden=false;$('ce-confirmacion').scrollIntoView({behavior:'smooth'});document.body.classList.add('ce-comprobante');$('ce-status').textContent='';
